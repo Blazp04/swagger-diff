@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Swagger Diff",
+  "version": "1.0.0",
+  "description": "Take snapshots of Swagger API docs and compare changes visually",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Swagger Diff – Click to activate on this page"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/*swagger*",
+        "*://*/*api-docs*",
+        "*://*/*openapi*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {}
+}
