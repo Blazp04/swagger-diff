@@ -30,8 +30,9 @@ Swagger Diff is a Chrome extension that helps you:
 - **Version control** - Keep snapshots of major API versions
 - **Regression testing** - Verify that endpoints haven't changed unexpectedly
 
-![Swagger Diff Initial State](../docs/images/image-1771420004200.png)
 *The Swagger Diff toolbar appears in the bottom-right corner with auto-detected Swagger URL*
+
+![Swagger Diff Initial State](../docs/images/image-1771420004200.png)
 
 ## Taking Snapshots
 
@@ -39,7 +40,7 @@ Swagger Diff is a Chrome extension that helps you:
 
 1. Navigate to any Swagger UI page
 2. Wait for the Swagger Diff toolbar to appear (bottom-right corner)
-3. Click the **📸 Snapshot** button
+3. Click the **Snapshot** button
 4. The snapshot is saved immediately with the current timestamp
 
 ### Labeled Snapshot
@@ -52,9 +53,9 @@ For better organization, add a label to your snapshot:
    - Environment: `Production`, `Staging`, `Development`
    - Feature names: `Before refactor`, `New payment API`
    - Dates: `Pre-migration`, `2026-02-18`
-3. Click the **📸 Snapshot** button
+3. Click the **Snapshot** button
 
-**💡 Tip:** Use consistent naming conventions across your team for easier collaboration.
+**Tip:** Use consistent naming conventions across your team for easier collaboration.
 
 ### Auto-Detection
 
@@ -72,7 +73,7 @@ If auto-detection fails, you can manually enter the URL (see [Custom URLs](#cust
 1. Take a snapshot of your current API (this becomes your baseline)
 2. Make changes to your API (deploy new code, switch branches, etc.)
 3. Refresh the Swagger UI page
-4. Click the **🔄 Compare** button in the toolbar
+4. Click the **Compare** button in the toolbar
 
 The extension will:
 - Fetch the current Swagger JSON
@@ -136,8 +137,8 @@ At the top of the toolbar, you'll see a summary:
 
 Routes in the Swagger UI are highlighted:
 
-- 🟢 **Light green** - New routes with a "+ NEW" badge
-- 🟡 **Light yellow** - Modified routes with a "⚠ CHANGED" badge
+- **Light green** - New routes with a "+ NEW" badge
+- **Light yellow** - Modified routes with a "⚠ CHANGED" badge
 - No highlight - Unchanged routes
 
 ### Expandable Sections
@@ -187,14 +188,14 @@ Types of changes shown:
 
 ### Viewing History
 
-1. Click the **🕐 History** button (clock icon)
+1. Click the **History** button (clock icon)
 2. You'll see a list of all saved snapshots for this API:
    ```
-   📸 v1.2.0
+   v1.2.0
    http://localhost:8001/openapi.json
    2/18/2026, 2:05:54 PM
    
-   📸 Production baseline
+   Production baseline
    http://localhost:8001/openapi.json
    2/18/2026, 1:30:22 PM
    ```
@@ -204,13 +205,13 @@ Types of changes shown:
 
 To delete a specific snapshot:
 1. Open the History panel
-2. Click the **🗑️** (trash) icon next to the snapshot
+2. Click the **Delete** (trash) icon next to the snapshot
 3. Confirm the deletion
 
 ### Clearing All Data
 
 To start fresh:
-1. Click the **🗑️ Clear** button in the toolbar
+1. Click the **Clear** button in the toolbar
 2. Confirm that you want to delete all snapshots for this API
 3. All history is removed (this cannot be undone)
 
@@ -227,12 +228,12 @@ To start fresh:
 
 Use clear, consistent labels:
 
-✅ **Good:**
+**Good:**
 - `v1.2.0` - Semantic version
 - `Production - 2026-02-18` - Environment + date
 - `Before user refactor` - Meaningful description
 
-❌ **Avoid:**
+**Avoid:**
 - `test` - Too vague
 - `asdf` - Not descriptive
 - `123` - No context
@@ -375,9 +376,9 @@ Share snapshot data:
 
 ## Need Help?
 
-- 📖 Read the [main README](../README.md)
-- 🐛 Report issues on GitHub
-- 💡 Check the [technical documentation](TECHNICAL.md)
-- 🤝 Contribute improvements
+- Read the [main README](../README.md)
+- Report issues on GitHub
+- Check the [technical documentation](TECHNICAL.md)
+- Contribute improvements
 
 **Remember:** This extension is a tool to help you catch changes early. Always review and test your APIs thoroughly before deploying to production!

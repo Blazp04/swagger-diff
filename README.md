@@ -1,4 +1,4 @@
-> This extension is wibecoded, take it with grain of salt
+> This extension is vibecoded, take it with grain of salt
 
 # Swagger Diff - Chrome Extension
 
@@ -8,18 +8,18 @@
 
 > **Note:** This extension is currently not available on the Chrome Web Store. You need to install it manually in developer mode.
 
-## ✨ Features
+## Features
 
-- 🎯 **Auto-Detection** - Automatically detects Swagger UI pages and activates the toolbar
-- 📸 **Snapshots** - Take snapshots of API specifications with optional labels
-- 🔍 **Visual Diff** - See added, removed, and modified routes at a glance
-- 🎨 **Inline Highlights** - Routes are highlighted directly in the Swagger UI with color-coded badges
-- 📊 **Detailed Changes** - View granular changes in parameters, responses, request bodies, and schemas
-- 💾 **Persistent Storage** - Snapshots are saved locally using IndexedDB (up to hundreds of MB)
-- 🕐 **History** - Access up to 20 previous snapshots per API endpoint
-- 🌐 **Custom URLs** - Compare against any Swagger JSON URL, not just the current page
+- **Auto-Detection** - Automatically detects Swagger UI pages and activates the toolbar
+- **Snapshots** - Take snapshots of API specifications with optional labels
+- **Visual Diff** - See added, removed, and modified routes at a glance
+- **Inline Highlights** - Routes are highlighted directly in the Swagger UI with color-coded badges
+- **Detailed Changes** - View granular changes in parameters, responses, request bodies, and schemas
+- **Persistent Storage** - Snapshots are saved locally using IndexedDB (up to hundreds of MB)
+- **History** - Access up to 20 previous snapshots per API endpoint
+- **Custom URLs** - Compare against any Swagger JSON URL, not just the current page
 
-## 🚀 How It Works
+## How It Works
 
 ### Initial State
 
@@ -74,11 +74,11 @@ You can see:
 ### Inline Highlights
 
 Routes are highlighted directly in the Swagger UI for quick visual scanning:
-- 🟢 **Green background** - New routes (with "+ NEW" badge)
-- 🟡 **Yellow background** - Modified routes
+- **Green background** - New routes (with "+ NEW" badge)
+- **Yellow background** - Modified routes
 - No highlight - Unchanged routes
 
-## 📦 Installation
+## Installation
 
 Since the extension is not yet published to the Chrome Web Store, you need to install it manually:
 
@@ -91,8 +91,8 @@ Since the extension is not yet published to the Chrome Web Store, you need to in
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/swagger-chrome-diff.git
-   cd swagger-chrome-diff
+   git clone https://github.com/Blazp04/swagger-diff.git
+   cd swagger-diff
    ```
 
 2. **Install dependencies**
@@ -116,7 +116,7 @@ Since the extension is not yet published to the Chrome Web Store, you need to in
    - Visit any Swagger UI page (e.g., `https://petstore.swagger.io/`)
    - You should see the Swagger Diff toolbar appear in the bottom-right
 
-## 🎮 Usage
+## Usage
 
 ### Basic Workflow
 
@@ -125,7 +125,7 @@ Since the extension is not yet published to the Chrome Web Store, you need to in
    - Supported URL patterns: `*swagger*`, `*api-docs*`, `*openapi*`
 
 2. **Take a baseline snapshot**
-   - Click the 📸 **Snapshot** button
+   - Click the **Snapshot** button
    - Add an optional label (e.g., "Production v1.0")
    - The snapshot is saved with a timestamp
 
@@ -134,7 +134,7 @@ Since the extension is not yet published to the Chrome Web Store, you need to in
    - Refresh the Swagger UI page
 
 4. **Compare the changes**
-   - Click the 🔄 **Compare** button
+   - Click the **Compare** button
    - View the diff summary and detailed changes
    - Routes are highlighted inline for easy scanning
 
@@ -142,92 +142,15 @@ Since the extension is not yet published to the Chrome Web Store, you need to in
    - Click **Clear Highlights** to remove visual indicators
    - Click **Reset All** to clear the current comparison
 
-### Advanced Features
-
-#### Custom Swagger URLs
-
-If the auto-detection fails or you want to compare against a different version:
-
-1. Click the URL field in the toolbar
-2. Enter a custom Swagger JSON URL
-3. Click **Snapshot** or **Compare**
-
-#### Snapshot History
-
-- Click the 🕐 **History** icon to view previous snapshots
-- Select any snapshot to load and compare against
-- Delete old snapshots to free up space
-- Up to 20 snapshots are kept per API origin
-
-#### Multiple APIs
-
-The extension stores snapshots separately for each API origin and path, so you can:
-- Work with multiple Swagger UIs simultaneously
-- Switch between development, staging, and production environments
-- Compare different versions of the same API
-
-## 🏗️ Technical Architecture
-
-### Technology Stack
+## Technical Architecture
 
 - **React 18** - UI framework
 - **TypeScript** - Type safety
 - **Vite** - Build tool and dev server
-- **IndexedDB** - Client-side storage (via custom wrapper)
-- **Lucide React** - Icon library
+- **IndexedDB** - Client-side storage
 - **Chrome Extension Manifest V3** - Latest extension API
 
-### Project Structure
-
-```
-swagger-chrome-diff/
-├── src/
-│   ├── content/             # Content script (injected into pages)
-│   │   ├── index.tsx        # Entry point, page detection, mounting
-│   │   ├── SwaggerDiffToolbar.tsx  # Main UI component
-│   │   └── highlighter.ts   # DOM manipulation for inline highlights
-│   ├── services/
-│   │   ├── swaggerService.ts   # Snapshot storage, history management
-│   │   └── diffService.ts      # Diff computation algorithm
-│   ├── types/
-│   │   ├── swagger.ts       # Swagger/OpenAPI type definitions
-│   │   └── global.d.ts      # Global type augmentations
-│   └── assets/              # Images, fonts, etc.
-├── public/
-│   ├── manifest.json        # Chrome extension manifest
-│   └── background.js        # Service worker (minimal)
-├── dist/                    # Build output (git-ignored)
-└── package.json
-```
-
-### Key Components
-
-#### Content Script (`content/index.tsx`)
-- Detects Swagger UI pages automatically
-- Mounts React app in an isolated shadow DOM
-- Handles page lifecycle and cleanup
-
-#### Toolbar (`content/SwaggerDiffToolbar.tsx`)
-- Main UI with buttons, inputs, and status indicators
-- Manages state for snapshots, diffs, and history
-- Coordinates with services for data operations
-
-#### Swagger Service (`services/swaggerService.ts`)
-- Fetches Swagger JSON from URLs
-- Saves/loads snapshots to/from IndexedDB
-- Manages snapshot history (max 20 per origin)
-
-#### Diff Service (`services/diffService.ts`)
-- Deep comparison of two Swagger specifications
-- Detects added, removed, and modified routes
-- Identifies granular changes in parameters, responses, schemas
-
-#### Highlighter (`content/highlighter.ts`)
-- Manipulates Swagger UI DOM to add visual indicators
-- Color-codes routes based on diff status
-- Injects badges for added/modified/removed routes
-
-## 🛠️ Development
+## Development
 
 ### Run in development mode
 
@@ -253,7 +176,7 @@ npm run lint
 npm run type-check
 ```
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please:
 
@@ -263,17 +186,17 @@ Contributions are welcome! Please:
 4. Push to the branch: `git push origin feature/amazing-feature`
 5. Open a Pull Request
 
-## 📝 License
+## License
 
 [MIT License](LICENSE) - feel free to use this project for personal or commercial purposes.
 
-## 🐛 Known Issues
+## Known Issues
 
 - The extension relies on Swagger UI's DOM structure, which may change between versions
 - Very large API specs (1000+ routes) may cause performance issues
 - Diff computation is synchronous and may block the UI for large specs
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [ ] Publish to Chrome Web Store
 - [ ] Support for Firefox and Edge stores
@@ -283,7 +206,7 @@ Contributions are welcome! Please:
 - [ ] Keyboard shortcuts
 - [ ] Compare any two snapshots (not just current vs. snapshot)
 
-## 💬 Support
+## Support
 
 If you encounter issues or have questions:
 - Open an issue on GitHub
@@ -292,4 +215,4 @@ If you encounter issues or have questions:
 
 ---
 
-Made with ❤️ for API developers who value documentation quality
+Made for API developers who value documentation quality
